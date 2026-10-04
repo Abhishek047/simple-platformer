@@ -25,7 +25,7 @@ func _physics_process(delta):
 
 func change_state(new_state: String) -> void:
 	super.change_state(new_state);
-	print("Last State [", current_state.name ,"] State Change: [", new_state,"]")
+	# print("Last State [", current_state.name ,"] State Change: [", new_state,"]")
 	if(enemy):
 		enemy.move_and_slide()
 

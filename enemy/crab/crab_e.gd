@@ -22,7 +22,6 @@ var can_walk: bool = false;
 var state_machine: EnemyStateMachine
 var animation_manager: StateAnimationManager
 var base_projectile_position: Vector2;
-var player_in_range: bool = false;
 
 func _ready() -> void:
 	base_projectile_position = projectile_genrator.position;
@@ -66,15 +65,20 @@ func _on_died():
 	get_tree().current_scene.add_child(effect)
 	queue_free()
 
+# handle on player lost
 func _on_player_lost(body: Node2D) -> void:
 	if body.is_in_group("player"):
-		player_in_range = false
 		pass
 
 func _on_player_detected(body: Node2D) -> void:
-	if body.is_in_group("player") && player_in_range == false:
-		player_in_range = true
+	if body.is_in_group("player"):
 		state_machine.call_deferred("change_state", "crabalertstate")
+
+func check_player_direction() -> void:
+	var player_direction = group_detector.get_body_direction()
+	if(player_direction != state_machine.direction):
+		state_machine.set_direction(player_direction)
+
 
 func _on_hurtbox_area_entered(area: Area2D) -> void:
 	if area.get_parent().has_method("get_bullet_damage"):

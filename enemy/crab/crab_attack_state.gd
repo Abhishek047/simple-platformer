@@ -58,4 +58,5 @@ func _frame_changed() -> void:
 		_initate_attack()
 
 func updatePhysics(delta: float) -> void:
+	crab.check_player_direction()
 	crab.velocity.x = move_toward(crab.velocity.x, 0, crab.SPEED * delta)

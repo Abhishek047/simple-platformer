@@ -23,7 +23,6 @@ func onEnter():
 func onExit(next_state: String):
 	if(next_state != attack_state):
 		crab.group_detector.change_active_detector('patrol')
-		crab.player_in_range = false
 	crab.can_walk = false;
 
 func _init_cooldown_timer() -> void:
@@ -34,13 +33,13 @@ func _init_cooldown_timer() -> void:
 	add_child(cooldown_timer)
 
 func handle_next_action() -> void:
-	#check if player in range and view then attack
-	print("attack here")
-	if (crab.player_in_range):
+	var in_sight = crab.group_detector.get_in_sight();
+	if (in_sight):
 		state_machine.change_state(attack_state)
 	else:
 		state_machine.change_state(idle_state)
 
 func updatePhysics(delta: float) -> void:
+	crab.check_player_direction()
 	# here make it move to ward the player by still keeping a delta between them
 	crab.velocity.x = move_toward(crab.velocity.x, 0, crab.SPEED * delta)
