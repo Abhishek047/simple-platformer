@@ -43,11 +43,8 @@ func init_patrol_points() -> void:
 	for i in patrol_points.get_children().size():
 		var point = patrol_points.get_child(i);
 		patrol_points_location.append(point.global_position)
-		var dx = point.global_position.x - global_position.x
-		if state_machine.direction == Vector2.RIGHT && dx >= 0:
-			current_pos = i
-		if state_machine.direction == Vector2.LEFT && dx <= 0: 
-			current_pos = i
+	
+	update_current_patrol_point();
 
 
 func init_player_detection() -> void:
@@ -76,9 +73,16 @@ func _on_player_detected(body: Node2D) -> void:
 
 func check_player_direction() -> void:
 	var player_direction = group_detector.get_body_direction()
-	if(player_direction != state_machine.direction):
+	if(player_direction != state_machine.direction && player_direction != Vector2.ZERO):
 		state_machine.set_direction(player_direction)
 
+func update_current_patrol_point() -> void:
+	for i in patrol_points_location.size():
+		var dx = patrol_points_location[i].x - global_position.x
+		if state_machine.direction == Vector2.RIGHT && dx >= 0:
+			current_pos = i
+		if state_machine.direction == Vector2.LEFT && dx <= 0: 
+			current_pos = i
 
 func _on_hurtbox_area_entered(area: Area2D) -> void:
 	if area.get_parent().has_method("get_bullet_damage"):

@@ -23,6 +23,7 @@ func onEnter():
 func onExit(next_state: String):
 	if(next_state != attack_state):
 		crab.group_detector.change_active_detector('patrol')
+	crab.update_current_patrol_point()
 	crab.can_walk = false;
 
 func _init_cooldown_timer() -> void:

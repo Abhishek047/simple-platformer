@@ -17,7 +17,7 @@ attack_cooldown = 2.0
 [node name="patrol_points" type="Node2D" parent="Crab_E" index="2" unique_id=1699330081]
 
 [node name="Point1" type="Marker2D" parent="Crab_E/patrol_points" index="0" unique_id=1377993720]
-position = Vector2(100, 29)
+position = Vector2(65, 29)
 
 [node name="Point2" type="Marker2D" parent="Crab_E/patrol_points" index="1" unique_id=1845947025]
 position = Vector2(-136, 33)
