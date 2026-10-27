@@ -19,10 +19,13 @@ func onEnter():
 	crab.group_detector.change_active_detector('alert')
 	cooldown_timer.wait_time = crab.attack_cooldown if state_machine.last_state == attack_state else 0.3
 	cooldown_timer.start()
+	if state_machine.last_state != attack_state:
+		enemy_alert_shader_update(true)
 
 func onExit(next_state: String):
 	if(next_state != attack_state):
 		crab.group_detector.change_active_detector('patrol')
+		enemy_alert_shader_update(false)
 	crab.update_current_patrol_point()
 	crab.can_walk = false;
 
@@ -39,6 +42,13 @@ func handle_next_action() -> void:
 		state_machine.change_state(attack_state)
 	else:
 		state_machine.change_state(idle_state)
+
+func enemy_alert_shader_update(is_angry: bool) -> void:
+	var tween = create_tween();
+	var from = 0.0 if is_angry else 1.0;
+	var to = 1.0 if is_angry else 0.0;
+	tween.tween_method(crab.angry_shader_value, from, to, 0.5);
+	
 
 func updatePhysics(delta: float) -> void:
 	crab.check_player_direction()

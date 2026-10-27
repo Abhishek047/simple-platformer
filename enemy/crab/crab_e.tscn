@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://4ihb2dv3kuj0" path="res://enemy/crab/crab_e.gd" id="1_uy6dy"]
 [ext_resource type="Texture2D" uid="uid://c8ygyma4bfcd0" path="res://enemy/enemy_assets/crab-attack.png" id="2_hmj6l"]
 [ext_resource type="Texture2D" uid="uid://cn0ym41tn1uhd" path="res://enemy/enemy_assets/crab-walk.png" id="2_uy6dy"]
+[ext_resource type="Shader" uid="uid://bq3p4rtooeoyl" path="res://enemy/crab/crab_e.gdshader" id="2_wmgdl"]
 [ext_resource type="Script" uid="uid://cuelm0uyrp44p" path="res://enemy/states/enemy_state_management.gd" id="4_o614a"]
 [ext_resource type="Script" path="res://scripts/health_script.gd" id="4_s3tgy"]
 [ext_resource type="Script" uid="uid://bocsqc2q4hu0l" path="res://enemy/utils/groupDetector/group_detector.gd" id="4_vbdru"]
@@ -12,6 +13,10 @@
 [ext_resource type="Script" uid="uid://cbjw8ht3wlrfh" path="res://scripts/state_animation_manager.gd" id="8_aa35n"]
 [ext_resource type="Script" uid="uid://de0nw3wt2pn74" path="res://enemy/crab/crab_attack_state.gd" id="9_h7vgm"]
 [ext_resource type="Script" uid="uid://dph0o8yldppdl" path="res://enemy/crab/crab_alert_state.gd" id="12_wgdut"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cakwh"]
+shader = ExtResource("2_wmgdl")
+shader_parameter/tint_strength = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wgdut"]
 atlas = ExtResource("2_hmj6l")
@@ -133,13 +138,15 @@ radius = 13.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_uy6dy"]
 radius = 15.0
 
-[node name="Crab_E" type="CharacterBody2D" unique_id=623708034 node_paths=PackedStringArray("projectile_genrator", "group_detector", "detectors")]
+[node name="Crab_E" type="CharacterBody2D" unique_id=623708034 node_paths=PackedStringArray("crab_sprite", "projectile_genrator", "group_detector", "detectors")]
 script = ExtResource("1_uy6dy")
+crab_sprite = NodePath("AnimatedSprite2D")
 projectile_genrator = NodePath("ProjectileGenrator")
 group_detector = NodePath("AnimatedSprite2D/Detectors/GroupDetector")
 detectors = NodePath("AnimatedSprite2D/Detectors")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1262141741]
+material = SubResource("ShaderMaterial_cakwh")
 position = Vector2(0, -15)
 sprite_frames = SubResource("SpriteFrames_ymbyc")
 animation = &"attack"

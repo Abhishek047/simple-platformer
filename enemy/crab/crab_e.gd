@@ -2,6 +2,7 @@ extends BaseActor
 class_name CrabEnemy
 
 const SPEED = 1500;
+@export var crab_sprite: AnimatedSprite2D
 
 @export var patrol_points: Node;
 @export var attack_cooldown: float = 0.8;
@@ -90,6 +91,13 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 
 func flip_detectors() -> void:
 	detectors.scale.x = -1 if state_machine.direction.x > 0 else 1
+
+func angry_shader_value(intensity: float) -> void:
+	if(crab_sprite):
+		var shader_material := crab_sprite.material as ShaderMaterial
+		shader_material.set_shader_parameter("tint_strength", intensity)
+	else:
+		print("Not found crab sprite ")
 
 func get_direction() -> float:
 	return state_machine.direction.x;
