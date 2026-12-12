@@ -43,6 +43,8 @@ func _process(delta: float) -> void:
 		current_state.update(delta)
 	pass
 
+func get_current_state() -> String:
+	return current_state.name.to_lower()
 
 func _physics_process(delta: float) -> void:
 	if(current_state):

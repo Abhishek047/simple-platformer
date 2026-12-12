@@ -21,7 +21,7 @@ func updatePhysics(delta: float) -> void:
 	if direction == 0:
 		state_machine.change_state('idleplayerstate')
 		return;
-	
+	# this is common logic for a moving player if get multipler moving animation make this common in player.gd
 	player.velocity.x = move_toward(player.velocity.x, player.max_ground_speed * direction, player.acceleration * delta * abs(direction))
 	if abs(player.velocity.x) >= player.max_ground_speed * 0.9:
 		landed_from_fall = false

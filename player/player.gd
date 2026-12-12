@@ -34,13 +34,17 @@ var bullet = preload("uid://bcsot1titguwh")
 var jump_buffer_timer: Timer
 var coyote_timer: Timer;
 
+# shoot cooldown timer
+var cooldown_timer: Timer
+var can_shoot: bool;
+
 var state_machine: StateMachine
 var animation_manager: StateAnimationManager
 var base_muzzle_position: Vector2;
 
 func _ready() -> void:
 	base_muzzle_position = muzzle.position;
-	#Engine.time_scale = 0.6
+	Engine.time_scale = 0.8
 	init_specs();
 	# set animation manager and state machine
 	for child in get_children():
@@ -54,12 +58,22 @@ func _ready() -> void:
 func init_specs() -> void: 
 	initialise_coyote_timer();
 	initialise_jump_buffer();
+	initliaise_cooldown_timer();
 
 func initialise_coyote_timer() -> void:
 	coyote_timer = Timer.new();
 	coyote_timer.one_shot = true;
 	coyote_timer.wait_time = coyote_timer_value;
 	add_child(coyote_timer);
+
+func initliaise_cooldown_timer() -> void:
+	cooldown_timer = Timer.new();
+	cooldown_timer.wait_time = 0.2;
+	cooldown_timer.one_shot = true;
+	add_child(cooldown_timer)
+	can_shoot = true
+	cooldown_timer.timeout.connect(_on_cooldown_finished)
+
 
 func initialise_jump_buffer() -> void:
 	jump_buffer_timer = Timer.new();
@@ -69,6 +83,22 @@ func initialise_jump_buffer() -> void:
 
 func player_is_shooting() -> bool:
 	return Input.is_action_pressed("shoot")
+
+func add_bullet() -> void:
+	if(get_direction() > 0):
+		muzzle.position.x = base_muzzle_position.x
+	else:
+		muzzle.position.x = -base_muzzle_position.x
+	var bullet_instance = bullet.instantiate() as Node2D;
+	bullet_instance.global_position = muzzle.global_position + Vector2(0, -3) if state_machine.get_current_state() == "shootplayerstate" else muzzle.global_position
+	bullet_instance.direction = get_direction()
+	get_tree().current_scene.add_child(bullet_instance)
+	cooldown_timer.start();
+	can_shoot = false
+
+func _on_cooldown_finished() -> void:
+	can_shoot = true
+
 
 func get_direction() -> float:
 	var direction: float = Input.get_axis("move_left", "move_right")
