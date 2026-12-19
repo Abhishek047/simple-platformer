@@ -7,8 +7,8 @@ var bullet = preload("uid://bcsot1titguwh")
 # jump height
 @export var jump_height = 360
 #gravity
-@export var up_gravity = 900
-@export var down_gravity = 1100
+@export var neagtive_gravity = 900
+@export var positive_gravity = 1100
 
 # max speed clamps
 @export var max_ground_speed = 190
@@ -41,6 +41,12 @@ var can_shoot: bool;
 var state_machine: StateMachine
 var animation_manager: StateAnimationManager
 var base_muzzle_position: Vector2;
+
+var normal_velocity: Vector2:
+	get:
+		return world.to_player_velocity(velocity)
+	set(value):
+		velocity = world.to_world_velocity(value)
 
 func _ready() -> void:
 	base_muzzle_position = muzzle.position;
@@ -98,7 +104,6 @@ func add_bullet() -> void:
 
 func _on_cooldown_finished() -> void:
 	can_shoot = true
-
 
 func get_direction() -> float:
 	var direction: float = Input.get_axis("move_left", "move_right")

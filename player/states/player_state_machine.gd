@@ -8,6 +8,15 @@ const STATES_NAMES := {
 	"JUMP": "jumpplayerstate"
 }
 
+var GRAVITY = [
+	WorldGravity.Gravity.DOWN,
+	WorldGravity.Gravity.UP,
+	WorldGravity.Gravity.LEFT,
+	WorldGravity.Gravity.RIGHT,
+]
+
+var c = 0;
+
 var player: MainPlayer
 var player_animation_manager: StateAnimationManager;
 
@@ -24,18 +33,15 @@ func _physics_process(delta):
 	var player_direction = get_direction()
 	# Global transitions
 	if not player.is_on_floor():
-		if player.velocity.y <= 0:
-			player.velocity.y += player.up_gravity * delta
-		else:
-			player.velocity.y += player.down_gravity * delta
-			player.velocity.y = clamp(player.velocity.y, -INF, player.max_fall_speed)
-		if current_state.name.to_lower() != STATES_NAMES.FALL && player.velocity.y >= 0:
+		apply_gravity(delta)
+		if current_state.name.to_lower() != STATES_NAMES.FALL && player.normal_velocity.y >= 0:
 			change_state(STATES_NAMES.FALL)
 	super._physics_process(delta)
 	
 	if player_direction != 0:
 		player_animation_manager.flip_animation_horizontal(false if player_direction > 0 else true)
 	
+	player.up_direction = -player.world.current_gravity
 	player.move_and_slide()
 
 func change_state(new_state: String) -> void:
@@ -47,7 +53,19 @@ func get_direction() -> float:
 	var player_direction: float = Input.get_axis("move_left", "move_right")
 	return player_direction;
 
+func apply_gravity(delta) -> void:
+	var velocity = player.normal_velocity;
+	if velocity.y <= 0:
+		velocity.y += player.neagtive_gravity * delta
+	else:
+		velocity.y += player.positive_gravity * delta
+		velocity.y = clamp(velocity.y, -INF, player.max_fall_speed)
+	player.normal_velocity = velocity
+
 func _input(event):
+	if(event.is_action_pressed("change_gravity")):
+		c = (c + 1) % 4;
+		player.world.change_gravity(GRAVITY[c])
 	# handle dead player here to return
 	if(event.is_action_pressed("jump")):
 		player.jump_buffer_timer.start();

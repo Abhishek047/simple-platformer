@@ -1,0 +1,155 @@
+# Land Animation Implementation
+
+This document covers what changes are needed to add a working **land transition animation** into the existing state machine.
+
+---
+
+## Overview
+
+When the player falls and hits the ground, instead of instantly switching to `idle` or `run`, a short one-shot **land animation** plays first, then the state machine transitions to the correct follow-up state.
+
+---
+
+## Files to Change
+
+| File | Change |
+|---|---|
+| `player/states/fall.gd` | Route landing through `landplayerstate` instead of directly to idle/run |
+| `scripts/state_animation_manager.gd` | Expose a `connect_animation_finished` helper |
+| `player/states/player_state_machine.gd` | Register `"LAND"` in `STATES_NAMES` |
+
+## File to Create
+
+| File | Purpose |
+|---|---|
+| `player/states/land.gd` | New `LandPlayerState` that plays the land animation and then exits |
+
+---
+
+## Step 1 — Create `player/states/land.gd`
+
+```gdscript
+extends PlayerState
+class_name LandPlayerState
+
+func onEnter() -> void:
+    animation_manager.onPlay(animation_name)
+    animation_manager.connect_animation_finished(_on_land_done)
+
+func _on_land_done() -> void:
+    var direction = player.get_direction()
+    if direction != 0:
+        state_machine.change_state("runplayerstate")
+    else:
+        state_machine.change_state("idleplayerstate")
+
+func updatePhysics(delta: float) -> void:
+    # Slow down horizontal movement while landing
+    player.velocity.x = move_toward(player.velocity.x, 0.0, player.friction * delta)
+
+func onExit() -> void:
+    # Guard: disconnect if the player interrupted the land (e.g. jumped early)
+    animation_manager.disconnect_animation_finished(_on_land_done)
+```
+
+> **`animation_name` export field** — In the Godot editor, set this to whatever your land animation is named in `AnimatedSprite2D`, e.g. `"land"`.
+
+---
+
+## Step 2 — Update `scripts/state_animation_manager.gd`
+
+Add two helper methods so states don't reach into `animation_sprite_2d` directly:
+
+```gdscript
+func connect_animation_finished(callable: Callable) -> void:
+    animation_sprite_2d.animation_finished.connect(callable, CONNECT_ONE_SHOT)
+
+func disconnect_animation_finished(callable: Callable) -> void:
+    if animation_sprite_2d.animation_finished.is_connected(callable):
+        animation_sprite_2d.animation_finished.disconnect(callable)
+```
+
+---
+
+## Step 3 — Update `player/states/fall.gd`
+
+Replace the three landing branches with a single transition to `landplayerstate`:
+
+```gdscript
+# Before
+if player.is_on_floor():
+    if player.jump_buffer_timer.time_left > 0.0:
+        state_machine.change_state('jumpplayerstate')
+        return
+    if direction != 0:
+        state_machine.change_state('runplayerstate')
+    else:
+        state_machine.change_state('idleplayerstate')
+
+# After
+if player.is_on_floor():
+    if player.jump_buffer_timer.time_left > 0.0:
+        state_machine.change_state('jumpplayerstate')
+        return
+    state_machine.change_state('landplayerstate')
+```
+
+The `LandPlayerState` itself decides whether to go to `run` or `idle` once its animation finishes.
+
+---
+
+## Step 4 — Register in `player/states/player_state_machine.gd`
+
+Add `"LAND"` to `STATES_NAMES` so it's discoverable alongside other state name constants:
+
+```gdscript
+const STATES_NAMES := {
+    "FALL": "fallplayerstate",
+    "RUN":  "runplayerstate",
+    "IDLE": "idleplayerstate",
+    "JUMP": "jumpplayerstate",
+    "LAND": "landplayerstate",   # add this
+}
+```
+
+---
+
+## Step 5 — Add the Node in the Editor
+
+In the Godot scene tree, under the `PlayerStateMachine` node, add a new child node:
+
+- **Type:** `LandPlayerState` (your new script)
+- **Name:** `LandPlayerState` — the state machine uses `name.to_lower()` so this resolves to `"landplayerstate"`, matching the string used in `change_state`
+- **`animation_name` field:** set to your land animation name (e.g. `"land"`)
+
+---
+
+## How It Flows
+
+```
+Fall / Jump
+    │
+    └─► is_on_floor() ──► LandPlayerState
+                              │  plays "land" animation (one-shot)
+                              │
+                    animation_finished signal
+                              │
+                    ┌─────────┴─────────┐
+                direction != 0      direction == 0
+                    │                   │
+              RunPlayerState      IdlePlayerState
+```
+
+---
+
+## Edge Case: Jump Buffer During Land
+
+Currently the jump buffer is checked in `fall.gd` before routing to `landplayerstate`, so a buffered jump will still fire immediately and skip the land animation — which is the correct game feel behavior.
+
+If you want the land animation to be skippable by pressing jump *during* it, add this to `LandPlayerState.handleInput`:
+
+```gdscript
+func handleInput(input: InputEvent) -> void:
+    if input.is_action_pressed("jump"):
+        state_machine.change_state("jumpplayerstate")
+```
