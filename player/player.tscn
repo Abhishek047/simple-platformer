@@ -287,14 +287,13 @@ collision_layer = 2
 script = ExtResource("1_g1dw6")
 
 [node name="actor_animations" type="AnimatedSprite2D" parent="." unique_id=535752455]
-position = Vector2(0, -24)
 sprite_frames = SubResource("SpriteFrames_e7oew")
 animation = &"shoot"
 autoplay = "idle"
 frame_progress = 0.7391058
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1134789706]
-position = Vector2(0, -19)
+position = Vector2(0, 5)
 shape = SubResource("CapsuleShape2D_c35mf")
 
 [node name="PlayerStateMachine" type="Node" parent="." unique_id=2051789624 node_paths=PackedStringArray("inital_state")]
@@ -335,4 +334,4 @@ animation_sprite_2d = NodePath("../actor_animations")
 metadata/_custom_type_script = "uid://cbjw8ht3wlrfh"
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1136969999]
-position = Vector2(18, -25)
+position = Vector2(18, -1)

@@ -10,6 +10,9 @@
 
 [node name="backgrounds" parent="." index="0" unique_id=611530860 instance=ExtResource("2_3qvow")]
 
+[node name="Player" parent="." index="1" unique_id=1728346269]
+position = Vector2(0, -29)
+
 [node name="Crab_E" parent="." index="2" unique_id=623708034 node_paths=PackedStringArray("patrol_points") instance=ExtResource("2_t6d3y")]
 position = Vector2(247, -41)
 patrol_points = NodePath("patrol_points")

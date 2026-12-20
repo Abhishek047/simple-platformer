@@ -41,6 +41,8 @@ var can_shoot: bool;
 var state_machine: StateMachine
 var animation_manager: StateAnimationManager
 var base_muzzle_position: Vector2;
+var gravity_was_changed: bool = false;
+#var _gravity_timer: Timer;
 
 var normal_velocity: Vector2:
 	get:
@@ -59,18 +61,27 @@ func _ready() -> void:
 		if(animation_manager == null && child is StateAnimationManager):
 			animation_manager = child
 	
+	world.gravity_changed.connect(_on_gravity_changed)
 	state_machine.init(self, animation_manager)
 
 func init_specs() -> void: 
 	initialise_coyote_timer();
 	initialise_jump_buffer();
 	initliaise_cooldown_timer();
+	#intitalise_gravity_timer();
 
 func initialise_coyote_timer() -> void:
 	coyote_timer = Timer.new();
 	coyote_timer.one_shot = true;
 	coyote_timer.wait_time = coyote_timer_value;
 	add_child(coyote_timer);
+
+#func intitalise_gravity_timer() -> void:
+	#_gravity_timer = Timer.new();
+	#_gravity_timer.one_shot = true;
+	#_gravity_timer.wait_time = 0.1
+	#add_child(_gravity_timer);
+	#_gravity_timer.timeout.connect(_update_player_for_gravity)
 
 func initliaise_cooldown_timer() -> void:
 	cooldown_timer = Timer.new();
@@ -79,7 +90,6 @@ func initliaise_cooldown_timer() -> void:
 	add_child(cooldown_timer)
 	can_shoot = true
 	cooldown_timer.timeout.connect(_on_cooldown_finished)
-
 
 func initialise_jump_buffer() -> void:
 	jump_buffer_timer = Timer.new();
@@ -108,3 +118,15 @@ func _on_cooldown_finished() -> void:
 func get_direction() -> float:
 	var direction: float = Input.get_axis("move_left", "move_right")
 	return direction;
+
+func update_player_for_gravity() -> void:
+	if(gravity_was_changed):
+		var new_gravity = world.get_gravity();
+		global_rotation = Vector2.DOWN.angle_to(new_gravity)
+		gravity_was_changed = false;
+
+func _on_gravity_changed(new_gravity: Vector2) -> void:
+	up_direction = -new_gravity
+	gravity_was_changed = true
+	update_player_for_gravity()
+	#_gravity_timer.start();

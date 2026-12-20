@@ -8,9 +8,11 @@ func onEnter():
 
 func updatePhysics(delta: float) -> void:
 	var move_direction = Input.get_axis("move_left", "move_right")
+	var velocity = player.normal_velocity;
 	if(move_direction == 0.0):
 		var friction = player.friction * 2 if state_machine.last_state == "fallplayerstate" else player.friction;
-		player.velocity.x = move_toward(player.velocity.x, 0.0, friction * delta)
+		velocity.x = move_toward(velocity.x, 0.0, friction * delta)
+		player.normal_velocity = velocity
 	else:
 		state_machine.change_state('runplayerstate')
 	

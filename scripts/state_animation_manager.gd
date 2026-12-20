@@ -7,6 +7,9 @@ class_name StateAnimationManager
 		animation_sprite_2d = value
 		update_configuration_warnings()
 
+func init(_actor: BaseActor):
+	pass
+
 func _ready() -> void:
 	hasAnimation()
 

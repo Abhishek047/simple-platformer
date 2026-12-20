@@ -40,8 +40,6 @@ func _physics_process(delta):
 	
 	if player_direction != 0:
 		player_animation_manager.flip_animation_horizontal(false if player_direction > 0 else true)
-	
-	player.up_direction = -player.world.current_gravity
 	player.move_and_slide()
 
 func change_state(new_state: String) -> void:
