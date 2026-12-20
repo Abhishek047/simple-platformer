@@ -10,7 +10,9 @@ func onEnter():
 
 func updatePhysics(delta: float) -> void:
 	var direction = player.get_direction()
+	var velocity = player.normal_velocity
 	player.velocity.x = move_toward(player.velocity.x, player.max_air_speed * direction, player.acceleration * delta * abs(direction))
+	player.normal_velocity = velocity
 	if player.is_on_floor():
 		if player.jump_buffer_timer.time_left > 0.0:
 			state_machine.change_state('jumpplayerstate');
@@ -24,7 +26,7 @@ func handleInput(_input: InputEvent) -> void:
 	if(_input.is_action_pressed("jump")):
 		if should_start_coyote() && player.coyote_timer.time_left > 0.0:
 			player.coyote_timer.stop();
-			player.velocity.y = 0
+			player.normal_velocity.y = 0
 			state_machine.change_state('jumpplayerstate');
 
 func onExit(_next_state: String):
