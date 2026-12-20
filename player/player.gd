@@ -107,6 +107,7 @@ func add_bullet() -> void:
 		muzzle.position.x = -base_muzzle_position.x
 	var bullet_instance = bullet.instantiate() as Node2D;
 	bullet_instance.global_position = muzzle.global_position + Vector2(0, -3) if state_machine.get_current_state() == "shootplayerstate" else muzzle.global_position
+	bullet_instance.global_rotation = Vector2.DOWN.angle_to(world.get_gravity())
 	bullet_instance.direction = get_direction()
 	get_tree().current_scene.add_child(bullet_instance)
 	cooldown_timer.start();

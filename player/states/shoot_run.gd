@@ -14,14 +14,14 @@ func onEnter():
 func updatePhysics(delta: float) -> void:
 	var direction = player.get_direction()
 	var acceleration: float = player.acceleration
-	
+	var velocity = player.normal_velocity
 	if landed_from_fall:
 		acceleration = player.acceleration * 0.4;
 	
 	if player.can_shoot:
 		player.add_bullet()
 	
-	if direction != 0 and sign(player.velocity.x) != direction:
+	if direction != 0 and sign(velocity.x) != direction:
 		acceleration = player.air_turn_acceleration
 	
 	if Input.is_action_just_released("shoot"):
@@ -31,9 +31,10 @@ func updatePhysics(delta: float) -> void:
 		state_machine.change_state('idleplayerstate')
 		return;
 	
-	player.velocity.x = move_toward(player.velocity.x, player.max_ground_speed * 0.85 * direction, player.acceleration * delta * abs(direction))
-	if abs(player.velocity.x) >= player.max_ground_speed * 0.9:
+	velocity.x = move_toward(velocity.x, player.max_ground_speed * 0.85 * direction, player.acceleration * delta * abs(direction))
+	if abs(velocity.x) >= player.max_ground_speed * 0.9:
 		landed_from_fall = false
+	player.normal_velocity = velocity
 
 func handleInput(input: InputEvent) -> void:
 	if input.is_action_pressed("jump"):
