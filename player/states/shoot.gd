@@ -11,7 +11,7 @@ func onEnter():
 	# landed_from_fall = state_machine.last_state == "fallplayerstate"
 	pass
 
-func updatePhysics(delta: float) -> void:
+func updatePhysics(_delta: float) -> void:
 	var direction = player.get_direction()
 	
 	if player.can_shoot:

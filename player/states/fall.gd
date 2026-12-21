@@ -11,7 +11,7 @@ func onEnter():
 func updatePhysics(delta: float) -> void:
 	var direction = player.get_direction()
 	var velocity = player.normal_velocity
-	player.velocity.x = move_toward(player.velocity.x, player.max_air_speed * direction, player.acceleration * delta * abs(direction))
+	velocity.x = move_toward(velocity.x, player.max_air_speed * direction, player.acceleration * delta * abs(direction))
 	player.normal_velocity = velocity
 	if player.is_on_floor():
 		if player.jump_buffer_timer.time_left > 0.0:
