@@ -1,5 +1,7 @@
 extends Camera2D
 
+class_name PlayerFollowCamera
+
 @onready var world: WorldGravity = get_tree().get_first_node_in_group("world") as WorldGravity
 
 @export var tilemap: TileMapLayer
