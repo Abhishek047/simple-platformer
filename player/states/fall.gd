@@ -20,7 +20,7 @@ func updatePhysics(delta: float) -> void:
 		if direction != 0:
 			state_machine.change_state('runplayerstate')
 		else:
-			state_machine.change_state('idleplayerstate')
+			state_machine.change_state(state_machine.get_grounded_state())
 
 func handleInput(_input: InputEvent) -> void:
 	if(_input.is_action_pressed("jump")):

@@ -457,7 +457,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"run-shoot",
-"speed": 5.0
+"speed": 15.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -575,7 +575,7 @@ script = ExtResource("1_g1dw6")
 
 [node name="actor_animations" type="AnimatedSprite2D" parent="." unique_id=535752455]
 sprite_frames = SubResource("SpriteFrames_e7oew")
-animation = &"dash-front"
+animation = &"run-shoot"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1134789706]

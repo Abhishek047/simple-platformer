@@ -18,7 +18,11 @@ func updatePhysics(delta: float) -> void:
 	
 
 func handleInput(input: InputEvent) -> void:
-	if input.is_action_pressed("move_left") or input.is_action_pressed("move_right"):
+	if input.is_action_pressed("dash"):
+		player.dash_timer_start();
+	elif input.is_action_pressed("shoot"):
+		state_machine.change_state("shootplayerstate")
+	elif input.is_action_pressed("move_left") or input.is_action_pressed("move_right"):
 		state_machine.change_state('runplayerstate')
 	elif input.is_action_pressed("jump"):
 		state_machine.change_state('jumpplayerstate')

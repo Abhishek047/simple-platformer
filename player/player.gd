@@ -72,6 +72,7 @@ func _ready() -> void:
 
 func init_specs() -> void: 
 	init_jump_fx();
+	initliaise_dash_timer_timer();
 	initialise_coyote_timer();
 	initialise_jump_buffer();
 	initliaise_cooldown_timer();
@@ -118,15 +119,24 @@ func player_will_move() -> bool:
 	return Input.is_action_pressed("move_left") || Input.is_action_pressed("move_right")
 
 
-func add_bullet() -> void:
-	if(get_direction() > 0):
+func add_bullet(dash_fire: bool = false) -> void:
+	var direction = get_direction()
+	if(direction > 0):
 		muzzle.position.x = base_muzzle_position.x
-	else:
+	elif(direction < 0):
 		muzzle.position.x = -base_muzzle_position.x
+	else:
+		if is_facing_left():
+			muzzle.position.x = -base_muzzle_position.x
+		else:
+			muzzle.position.x = base_muzzle_position.x
 	var bullet_instance = bullet.instantiate() as Node2D;
-	bullet_instance.global_position = muzzle.global_position + Vector2(0, -3) if state_machine.get_current_state() == "shootplayerstate" else muzzle.global_position
+	var bullet_x: int = 15 if dash_fire else 0
+	var bullet_y:int = -3 if state_machine.get_current_state() == "shootplayerstate" else 2 if dash_fire else 0;
+	print("bullet_y ", bullet_y)
+	bullet_instance.global_position = muzzle.global_position + Vector2(bullet_x, bullet_y);
 	bullet_instance.global_rotation = Vector2.DOWN.angle_to(world.get_gravity())
-	bullet_instance.direction = get_direction()
+	bullet_instance.direction = direction if direction != 0 else -1 if is_facing_left() else 1
 	get_tree().current_scene.add_child(bullet_instance)
 	cooldown_timer.start();
 	can_shoot = false
@@ -137,6 +147,9 @@ func _on_cooldown_finished() -> void:
 func get_direction() -> float:
 	var direction: float = Input.get_axis("move_left", "move_right")
 	return direction;
+
+func is_facing_left() -> bool:
+	return animation_manager.animation_sprite_2d.flip_h
 
 func dash_timer_start() -> void:
 	dash_timer.start()
@@ -162,8 +175,14 @@ func init_jump_fx():
 	jump_fx.hide()
 	jump_fx.animation_finished.connect(jump_fx.hide)
 
+func transition_to_shoot() -> void:
+	if (Input.is_action_pressed("shoot")):
+		state_machine.change_state("shootplayerstate")
+
+
 func play_jump_fx():
 	jump_fx.global_position = global_position
+	jump_fx.global_rotation = global_rotation
 	jump_fx.show()
 	jump_fx.stop()
 	jump_fx.play()

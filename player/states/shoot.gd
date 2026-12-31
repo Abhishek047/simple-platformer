@@ -11,15 +11,24 @@ func onEnter():
 	# landed_from_fall = state_machine.last_state == "fallplayerstate"
 	pass
 
-func updatePhysics(_delta: float) -> void:
+func updatePhysics(delta: float) -> void:
 	var direction = player.get_direction()
+	var move_direction = Input.get_axis("move_left", "move_right")
+	var velocity = player.normal_velocity;
 	
 	if player.can_shoot:
 		player.add_bullet()
 		
-	if Input.is_action_just_released("shoot"):
-		state_machine.change_state('idleplayerstate')	
 	
+	if(move_direction == 0.0):
+		var friction = player.friction * 2 if state_machine.last_state == "fallplayerstate" else player.friction;
+		velocity.x = move_toward(velocity.x, 0.0, friction * delta)
+		player.normal_velocity = velocity
+	else:
+		state_machine.change_state('runplayerstate')
+	
+	if Input.is_action_just_released("shoot"):
+		state_machine.change_state('idleplayerstate')
 	if direction == 0:
 		return;
 

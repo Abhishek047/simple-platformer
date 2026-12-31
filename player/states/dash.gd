@@ -8,7 +8,9 @@ var apply_friction: bool = false;
 func onEnter():
 	apply_friction = false;
 	dash_direction = player.get_direction();
-	var animation_direction = "-front" if dash_direction > 0 else "-back"
+	var facing_left = player.is_facing_left();
+	var dashing_back: bool = (dash_direction < 0 and not facing_left) or (dash_direction > 0 and facing_left)
+	var animation_direction = "-back" if dashing_back else "-front"
 	animation_manager.onPlay(animation_name + animation_direction)
 	animation_manager.animation_sprite_2d.frame_changed.connect(_on_frame_change)
 	animation_manager.animation_sprite_2d.animation_finished.connect(_on_dash_complete)
@@ -27,7 +29,9 @@ func updatePhysics(delta: float) -> void:
 func _on_frame_change() -> void:
 	if(animation_manager.animation_sprite_2d.frame == 6):
 		apply_friction = true
-	if(animation_manager.animation_sprite_2d.frame == 7 && player.player_will_move()):
+	elif (animation_manager.animation_sprite_2d.frame == 2):
+		player.add_bullet(true)
+	elif(animation_manager.animation_sprite_2d.frame == 7 && player.player_will_move()):
 		animation_manager.animation_sprite_2d.stop()
 		_on_dash_complete()
 

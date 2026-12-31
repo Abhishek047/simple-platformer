@@ -6,7 +6,8 @@ const STATES_NAMES := {
 	"RUN": "runplayerstate",
 	"IDLE": "idleplayerstate",
 	"JUMP": "jumpplayerstate",
-	"DASH": "dashplayerstate"
+	"DASH": "dashplayerstate",
+	"SHOOT": "shootplayerstate"
 }
 
 var GRAVITY = [
@@ -65,7 +66,17 @@ func apply_gravity(delta) -> void:
 		velocity.y = clamp(velocity.y, -INF, player.max_fall_speed)
 	player.normal_velocity = velocity
 
+func get_grounded_state() -> String:
+	if Input.is_action_pressed("shoot"):
+		return STATES_NAMES.SHOOT
+	else:
+		return STATES_NAMES.IDLE
+
 func _input(event):
+	if(player.dash_timer && player.dash_timer.time_left > 0 && (event.is_action_pressed("move_left") || event.is_action_pressed("move_right"))):
+		player.dash_timer.stop()
+		change_state(STATES_NAMES.DASH)
+		return;
 	if(event.is_action_pressed("change_gravity")):
 		c = (c + 1) % 4;
 		player.world.change_gravity(GRAVITY[c])

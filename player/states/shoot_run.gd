@@ -28,7 +28,8 @@ func updatePhysics(delta: float) -> void:
 		state_machine.change_state('runplayerstate')
 	
 	if direction == 0:
-		state_machine.change_state('idleplayerstate')
+		print(state_machine.get_grounded_state())
+		state_machine.change_state(state_machine.get_grounded_state())
 		return;
 	
 	velocity.x = move_toward(velocity.x, player.max_ground_speed * 0.85 * direction, player.acceleration * delta * abs(direction))
