@@ -5,7 +5,8 @@ const STATES_NAMES := {
 	"FALL": "fallplayerstate",
 	"RUN": "runplayerstate",
 	"IDLE": "idleplayerstate",
-	"JUMP": "jumpplayerstate"
+	"JUMP": "jumpplayerstate",
+	"DASH": "dashplayerstate"
 }
 
 var GRAVITY = [
@@ -29,6 +30,10 @@ func init(actor: BaseActor, animation_manager: StateAnimationManager):
 	# link jump buffer timer
 	player_animation_manager = animation_manager
 
+func _process(delta: float) -> void:
+	player.update_player_position()
+	super._process(delta);
+
 func _physics_process(delta):
 	var player_direction = get_direction()
 	# Global transitions
@@ -38,7 +43,7 @@ func _physics_process(delta):
 			change_state(STATES_NAMES.FALL)
 	super._physics_process(delta)
 	
-	if player_direction != 0:
+	if player_direction != 0 && get_current_state() != STATES_NAMES.DASH:
 		player_animation_manager.flip_animation_horizontal(false if player_direction > 0 else true)
 	player.move_and_slide()
 

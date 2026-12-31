@@ -2,8 +2,13 @@ extends BaseActor
 class_name MainPlayer
 
 var bullet = preload("uid://bcsot1titguwh")
+var dark_shader = preload("uid://bx8v2ndwsr5wu")
 @onready var muzzle: Marker2D = $Marker2D
+@onready var jump_fx: AnimatedSprite2D = $"jump-fx"
 
+@export var dash_distance = 150
+@export var dash_time = 0.3
+var dash_speed: float = dash_distance / dash_time
 # jump height
 @export var jump_height = 360
 #gravity
@@ -30,9 +35,10 @@ var bullet = preload("uid://bcsot1titguwh")
 
 # player state
 
-# jump_buffer_timer
+# timers
 var jump_buffer_timer: Timer
 var coyote_timer: Timer;
+var dash_timer: Timer;
 
 # shoot cooldown timer
 var cooldown_timer: Timer
@@ -52,7 +58,7 @@ var normal_velocity: Vector2:
 
 func _ready() -> void:
 	base_muzzle_position = muzzle.position;
-	Engine.time_scale = 0.8
+	Engine.time_scale = 1
 	init_specs();
 	# set animation manager and state machine
 	for child in get_children():
@@ -65,6 +71,7 @@ func _ready() -> void:
 	state_machine.init(self, animation_manager)
 
 func init_specs() -> void: 
+	init_jump_fx();
 	initialise_coyote_timer();
 	initialise_jump_buffer();
 	initliaise_cooldown_timer();
@@ -91,6 +98,13 @@ func initliaise_cooldown_timer() -> void:
 	can_shoot = true
 	cooldown_timer.timeout.connect(_on_cooldown_finished)
 
+
+func initliaise_dash_timer_timer() -> void:
+	dash_timer = Timer.new();
+	dash_timer.wait_time = 0.3;
+	dash_timer.one_shot = true;
+	add_child(dash_timer)
+
 func initialise_jump_buffer() -> void:
 	jump_buffer_timer = Timer.new();
 	jump_buffer_timer.one_shot = true;
@@ -99,6 +113,10 @@ func initialise_jump_buffer() -> void:
 
 func player_is_shooting() -> bool:
 	return Input.is_action_pressed("shoot")
+
+func player_will_move() -> bool:
+	return Input.is_action_pressed("move_left") || Input.is_action_pressed("move_right")
+
 
 func add_bullet() -> void:
 	if(get_direction() > 0):
@@ -120,6 +138,9 @@ func get_direction() -> float:
 	var direction: float = Input.get_axis("move_left", "move_right")
 	return direction;
 
+func dash_timer_start() -> void:
+	dash_timer.start()
+
 func update_player_for_gravity() -> void:
 	if(gravity_was_changed):
 		var new_gravity = world.get_gravity();
@@ -131,3 +152,18 @@ func _on_gravity_changed(new_gravity: Vector2) -> void:
 	gravity_was_changed = true
 	update_player_for_gravity()
 	#_gravity_timer.start();
+
+func update_player_position() -> void:
+	var screen_position = get_global_transform_with_canvas().origin
+	dark_shader.set_shader_parameter("player_position",screen_position)
+
+func init_jump_fx():
+	jump_fx.top_level = true
+	jump_fx.hide()
+	jump_fx.animation_finished.connect(jump_fx.hide)
+
+func play_jump_fx():
+	jump_fx.global_position = global_position
+	jump_fx.show()
+	jump_fx.stop()
+	jump_fx.play()

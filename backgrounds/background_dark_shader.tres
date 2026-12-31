@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bx8v2ndwsr5wu"]
+
+[ext_resource type="Shader" uid="uid://b7tdgjirfj7f4" path="res://backgrounds/backgrounds.gdshader" id="1_a650i"]
+
+[resource]
+shader = ExtResource("1_a650i")
+shader_parameter/player_position = Vector2(160, 90)
+shader_parameter/near_distance = 40.0
+shader_parameter/far_distance = 180.0
+shader_parameter/near_brightness = 0.75
+shader_parameter/far_brightness = 0.2
+shader_parameter/near_saturation = 0.8
+shader_parameter/far_saturation = 0.25
+shader_parameter/darkness_color = Color(0.07, 0.06, 0.16, 1)

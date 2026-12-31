@@ -5,7 +5,7 @@ class_name JumpPlayerState
 func onEnter():
 	player.normal_velocity.y -= player.jump_height
 	animation_manager.onPlay(animation_name)
-	
+	player.play_jump_fx()
 	if state_machine.last_state == "fallplayerstate" && !Input.is_action_pressed("jump"):
 		# letting this state run and then check if it not press in next frame
 		await get_tree().physics_frame;

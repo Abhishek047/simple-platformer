@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bk2i62wduro2"
-path="res://.godot/imported/player-run-shoot.png-c9a7715623dcd6bd85ee8243bfab80ca.ctex"
+uid="uid://bim3d6eanehxy"
+path="res://.godot/imported/dash-back-fx-only.png-383bc4a42da3f309cda9d6b5faa4ff93.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://player/player-run-shoot.png"
-dest_files=["res://.godot/imported/player-run-shoot.png-c9a7715623dcd6bd85ee8243bfab80ca.ctex"]
+source_file="res://player/assets/dash-back-fx-only.png"
+dest_files=["res://.godot/imported/dash-back-fx-only.png-383bc4a42da3f309cda9d6b5faa4ff93.ctex"]
 
 [params]
 

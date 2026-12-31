@@ -29,6 +29,8 @@ func updatePhysics(delta: float) -> void:
 	player.normal_velocity = velocity
 
 func handleInput(input: InputEvent) -> void:
+	if input.is_action_pressed("dash"):
+		state_machine.change_state('dashplayerstate')
 	if input.is_action_pressed("jump"):
 		state_machine.change_state('jumpplayerstate')
 	if input.is_action_pressed("shoot"):

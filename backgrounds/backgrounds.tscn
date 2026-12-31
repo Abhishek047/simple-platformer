@@ -1,21 +1,26 @@
 [gd_scene format=3 uid="uid://uqvnv4knnfma"]
 
 [ext_resource type="Texture2D" uid="uid://dq4k16aom8wju" path="res://backgrounds/castle-theme/01-windows.png" id="1_ryu3q"]
+[ext_resource type="Material" uid="uid://bx8v2ndwsr5wu" path="res://backgrounds/background_dark_shader.tres" id="1_y23wp"]
 [ext_resource type="Texture2D" uid="uid://ddir5xnc4n3qd" path="res://backgrounds/castle-theme/02-arcade.png" id="2_y23wp"]
 
 [node name="backgrounds" type="Node2D" unique_id=611530860]
+material = ExtResource("1_y23wp")
 
 [node name="background_parallax" type="Parallax2D" parent="." unique_id=166494459]
+use_parent_material = true
 scroll_scale = Vector2(0.9, 1)
 repeat_size = Vector2(720, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="background_parallax" unique_id=1107880135]
+use_parent_material = true
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("1_ryu3q")
 centered = false
 offset = Vector2(0, -176)
 
 [node name="Sprite2D2" type="Sprite2D" parent="background_parallax" unique_id=90991081]
+use_parent_material = true
 position = Vector2(360, 0)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("1_ryu3q")
@@ -23,15 +28,18 @@ centered = false
 offset = Vector2(0, -176)
 
 [node name="middleground_parallax" type="Parallax2D" parent="." unique_id=304571061]
+use_parent_material = true
 repeat_size = Vector2(816, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="middleground_parallax" unique_id=1658141119]
+use_parent_material = true
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("2_y23wp")
 centered = false
 offset = Vector2(0, -176)
 
 [node name="Sprite2D2" type="Sprite2D" parent="middleground_parallax" unique_id=437805175]
+use_parent_material = true
 position = Vector2(408, 0)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("2_y23wp")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://28fl7x8fhbe8"
-path="res://.godot/imported/player-idle.png-9087397bfef4682835c46ace0b229ec5.ctex"
+uid="uid://h3l78etepiv0"
+path="res://.godot/imported/dash-forward.png-b0454b400299026b26dd4eac2c4864f9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://player/player-idle.png"
-dest_files=["res://.godot/imported/player-idle.png-9087397bfef4682835c46ace0b229ec5.ctex"]
+source_file="res://player/assets/dash-forward.png"
+dest_files=["res://.godot/imported/dash-forward.png-b0454b400299026b26dd4eac2c4864f9.ctex"]
 
 [params]
 
